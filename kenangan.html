@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>回忆相册 - 班级B-148</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Caveat&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fbf7f2;
+    --paper:#fffefc;
+    --accent:#e76f51;
+    --muted:#6b6b6b;
+    --shadow:0 18px 40px rgba(17,17,17,0.18);
+    --radius:18px;
+  }
+  body {
+    margin:0;
+    font-family:'Noto Sans SC',sans-serif;
+    background:linear-gradient(180deg,var(--bg),#f6efe8);
+    color:#222;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:40px 20px;
+  }
+  h1 {
+    font-size:28px;
+    color:#9b2b2b;
+    margin-bottom:8px;
+  }
+  p.subtitle {
+    color:var(--muted);
+    margin-top:0;
+    margin-bottom:30px;
+  }
+  .album {
+    width:100%;
+    max-width:900px;
+    background:var(--paper);
+    border-radius:22px;
+    padding:30px;
+    box-shadow:var(--shadow);
+  }
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card {
+    background:#fff;
+    border-radius:14px;
+    padding:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  }
+  .thumb {
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+  }
+  .caption {
+    margin-top:8px;
+    font-size:14px;
+    color:#444;
+    text-align:center;
+  }
+  /* lightbox */
+  .lightbox {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+    padding:20px;
+  }
+  .lightbox.show{display:flex}
+  .lightbox img {
+    max-width:90%;
+    max-height:80vh;
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox .close {
+    position:absolute;
+    top:20px;
+    right:30px;
+    background:#fff;
+    border:none;
+    border-radius:50%;
+    width:40px;
+    height:40px;
+    font-size:22px;
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+  <h1>回忆相册</h1>
+  <p class="subtitle">班级 B-148 — 献给我们的老师 迈克尔</p>
+
+  <div class="album">
+    <div class="grid">
+      <!-- 照片 1 -->
+      <div class="card" data-src="1.jpg" data-caption="上课的第一天，老师的微笑让我们放松了紧张的心情。">
+        <img class="thumb" src="1.jpg" alt="第一天上课">
+        <div class="caption"><br><small>☀️</small></div>
+      </div>
+      <!-- 照片 2 -->
+      <div class="card" data-src="2.jpg" data-caption="户外课堂的那一天，我们一起学习、一起欢笑。">
+        <img class="thumb" src="2.jpg" alt="户外课堂">
+        <div class="caption"><br><small>🌳</small></div>
+      </div>
+      <!-- 照片 3 -->
+      <div class="card" data-src="3.jpg" data-caption="毕业前的合影，我们的笑容和老师的祝福永远留在心里。">
+        <img class="thumb" src="3.jpg" alt="毕业合影">
+        <div class="caption"><br><small>❤️</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="closeBtn">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const closeBtn = document.getElementById('closeBtn');
+
+  cards.forEach(card=>{
+    card.addEventListener('click',()=>{
+      const src = card.dataset.src;
+      const caption = card.dataset.caption;
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightbox.classList.add('show');
+    });
+  });
+  closeBtn.addEventListener('click',()=>{
+    lightbox.classList.remove('show');
+    lightboxImg.src = "";
+  });
+  lightbox.addEventListener('click',e=>{
+    if(e.target===lightbox) lightbox.classList.remove('show');
+  });
+</script>
+</body>
+</html>
